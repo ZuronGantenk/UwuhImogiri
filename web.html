@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uwuh Imogiri — Wedang Rempah Khas Yogyakarta</title>
+  <meta name="description" content="Wedang Uwuh premium dari Imogiri, Yogyakarta. Rempah alami pilihan, diracik secara tradisional untuk kehangatan dan kesehatan tubuh." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET & BASE ──────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    :root {
+      --ink:       #0F0A05;
+      --ink-soft:  #1C130A;
+      --gold:      #C9943A;
+      --gold-lt:   #E8C179;
+      --gold-dk:   #8A6020;
+      --cream:     #F7F0E4;
+      --cream-dk:  #EDE3D0;
+      --rust:      #8C3420;
+      --linen:     #FAF6EE;
+      --muted:     #9A8570;
+      --white:     #FFFFFF;
+
+      --ff-display: 'Cormorant Garamond', Georgia, serif;
+      --ff-body:    'Outfit', sans-serif;
+
+      --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--ink);
+      color: var(--cream);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── CURSOR ──────────────────────────────────── */
+    .cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s var(--ease-smooth), height 0.25s var(--ease-smooth), background 0.2s;
+      mix-blend-mode: screen;
+    }
+    .cursor.expand { width: 44px; height: 44px; background: rgba(201,148,58,0.35); }
+
+    /* ── NAV ──────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.6rem 4rem;
+      transition: background 0.4s, padding 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(15,10,5,0.92);
+      backdrop-filter: blur(16px);
+      padding: 1rem 4rem;
+      border-bottom: 1px solid rgba(201,148,58,0.15);
+    }
+
+    .nav-logo {
+      font-family: var(--ff-display);
+      font-size: 1.5rem; font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--gold-lt);
+    }
+    .nav-logo span { font-style: italic; color: var(--cream); }
+
+    .nav-links {
+      display: flex; list-style: none;
+      gap: 2.8rem; align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(247,240,228,0.6);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0); transform-origin: right;
+      transition: transform 0.3s var(--ease-smooth);
+    }
+    .nav-links a:hover { color: var(--gold-lt); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    .nav-cta {
+      font-size: 0.75rem !important;
+      letter-spacing: 0.1em !important;
+      color: var(--ink) !important;
+      background: var(--gold);
+      padding: 0.65rem 1.6rem !important;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--gold-lt) !important; transform: translateY(-1px); }
+
+    /* ── HERO ──────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* grain overlay */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .hero-left {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 8rem 5rem 7rem;
+      background: var(--ink-soft);
+    }
+
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .hero-eyebrow-line {
+      width: 40px; height: 1px; background: var(--gold);
+    }
+    .hero-eyebrow-text {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold);
+    }
+
+    .hero-h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(4rem, 6.5vw, 7rem);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      margin-bottom: 2.5rem;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--gold-lt);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem; font-weight: 300;
+      line-height: 1.8; color: rgba(247,240,228,0.55);
+      max-width: 380px; margin-bottom: 3rem;
+    }
+
+    .hero-actions { display: flex; gap: 1.25rem; align-items: center; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--gold); color: var(--ink);
+      font-family: var(--ff-body); font-size: 0.8rem;
+      font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 1rem 2rem; border: none; border-radius: 2px;
+      text-decoration: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent; color: rgba(247,240,228,0.6);
+      font-family: var(--ff-body); font-size: 0.78rem;
+      font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 1rem 0; border: none; text-decoration: none; cursor: pointer;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--gold-lt); }
+
+    .hero-right {
+      position: relative; z-index: 2;
+      background: linear-gradient(145deg, #1A0E06 0%, #2C1A0B 40%, #3D2510 100%);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+
+    /* decorative circle motif */
+    .hero-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,148,58,0.15);
+    }
+    .hero-circle-1 { width: 500px; height: 500px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .hero-circle-2 { width: 380px; height: 380px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .hero-circle-3 { width: 260px; height: 260px; top: 50%; left: 50%; transform: translate(-50%,-50%); border-color: rgba(201,148,58,0.3); }
+
+    .hero-mug-wrap {
+      position: relative; z-index: 2;
+      text-align: center;
+    }
+
+    .hero-mug-svg {
+      width: 200px; height: 220px;
+      margin-bottom: 2rem;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    .steam {
+      animation: steam-rise 2.5s ease-in-out infinite;
+      opacity: 0;
+    }
+    .steam:nth-child(1) { animation-delay: 0s; }
+    .steam:nth-child(2) { animation-delay: 0.7s; }
+    .steam:nth-child(3) { animation-delay: 1.4s; }
+
+    @keyframes steam-rise {
+      0% { opacity: 0; transform: translateY(0) scaleX(1); }
+      30% { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-40px) scaleX(1.4); }
+    }
+
+    .hero-mug-label {
+      font-family: var(--ff-display); font-size: 1rem;
+      font-style: italic; color: rgba(232,193,121,0.6);
+      letter-spacing: 0.06em;
+    }
+
+    .hero-stat-band {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      display: flex; border-top: 1px solid rgba(201,148,58,0.2);
+    }
+    .hero-stat {
+      flex: 1; padding: 1.4rem 1rem; text-align: center;
+      border-right: 1px solid rgba(201,148,58,0.12);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat-num {
+      font-family: var(--ff-display); font-size: 2rem;
+      font-weight: 600; color: var(--gold-lt); display: block;
+    }
+    .hero-stat-label {
+      font-size: 0.68rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+    }
+
+    /* ── MARQUEE ──────────────────────────────────── */
+    .marquee-band {
+      background: var(--gold);
+      padding: 0.85rem 0;
+      overflow: hidden; white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex; gap: 3rem;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-item {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink); display: flex; align-items: center; gap: 1rem;
+    }
+    .marquee-dot { width: 4px; height: 4px; background: var(--ink); border-radius: 50%; opacity: 0.4; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTION BASE ─────────────────────────────── */
+    section { position: relative; overflow: hidden; }
+
+    .section-label {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+    .section-label-line { width: 28px; height: 1px; background: var(--gold); }
+    .section-label-text {
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold);
+    }
+
+    /* ── ABOUT / PHILOSOPHY ───────────────────────── */
+    .about {
+      padding: 9rem 4rem;
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 8rem; align-items: center;
+      background: var(--ink-soft);
+    }
+
+    .about-text h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.8rem, 4vw, 4.5rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--cream); margin-bottom: 2rem;
+    }
+    .about-text h2 em { font-style: italic; color: var(--gold-lt); }
+
+    .about-text p {
+      font-size: 0.95rem; font-weight: 300; line-height: 1.9;
+      color: rgba(247,240,228,0.5); margin-bottom: 1.4rem;
+    }
+
+    .about-signature {
+      font-family: var(--ff-display); font-style: italic;
+      font-size: 1.3rem; color: var(--gold-lt); margin-top: 2rem;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card {
+      background: linear-gradient(135deg, #2C1A0B, #3D2510);
+      border: 1px solid rgba(201,148,58,0.2);
+      border-radius: 4px;
+      padding: 3rem;
+      position: relative;
+    }
+    .about-card-corner {
+      position: absolute;
+      width: 40px; height: 40px;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: 0.5;
+    }
+    .about-card-corner.tl { top: 16px; left: 16px; border-width: 1px 0 0 1px; }
+    .about-card-corner.tr { top: 16px; right: 16px; border-width: 1px 1px 0 0; }
+    .about-card-corner.bl { bottom: 16px; left: 16px; border-width: 0 0 1px 1px; }
+    .about-card-corner.br { bottom: 16px; right: 16px; border-width: 0 1px 1px 0; }
+
+    .about-quote {
+      font-family: var(--ff-display); font-style: italic;
+      font-size: 1.7rem; font-weight: 300; line-height: 1.5;
+      color: var(--cream); margin-bottom: 1.5rem;
+    }
+    .about-quote-src {
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); border-top: 1px solid rgba(201,148,58,0.25);
+      padding-top: 1.2rem; margin-top: 1.2rem;
+    }
+
+    .about-pills {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem;
+    }
+    .pill {
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gold);
+      border: 1px solid rgba(201,148,58,0.3);
+      padding: 0.4rem 0.9rem; border-radius: 50px;
+    }
+
+    /* ── REMPAH GRID ──────────────────────────────── */
+    .rempah {
+      padding: 9rem 4rem;
+      background: var(--ink);
+    }
+
+    .rempah-header {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: end; margin-bottom: 5rem;
+    }
+
+    .rempah-header h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.6rem, 4vw, 4.2rem);
+      font-weight: 300; line-height: 1.1; color: var(--cream);
+    }
+    .rempah-header h2 em { font-style: italic; color: var(--gold-lt); }
+
+    .rempah-header p {
+      font-size: 0.92rem; font-weight: 300; line-height: 1.9;
+      color: rgba(247,240,228,0.45); align-self: end;
+    }
+
+    .rempah-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 1px; background: rgba(201,148,58,0.12);
+      border: 1px solid rgba(201,148,58,0.12);
+    }
+
+    .rempah-item {
+      background: var(--ink);
+      padding: 2.4rem 1.8rem;
+      transition: background 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .rempah-item::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(201,148,58,0.07), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .rempah-item:hover { background: #1A0E06; }
+    .rempah-item:hover::before { opacity: 1; }
+
+    .rempah-num {
+      font-family: var(--ff-display); font-size: 0.75rem;
+      color: rgba(201,148,58,0.4); margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+    .rempah-icon-wrap {
+      width: 48px; height: 48px; margin-bottom: 1.5rem;
+      border: 1px solid rgba(201,148,58,0.25);
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 2px; font-size: 1.5rem;
+    }
+    .rempah-name {
+      font-family: var(--ff-display); font-size: 1.15rem;
+      font-weight: 600; color: var(--cream-dk); margin-bottom: 0.5rem;
+    }
+    .rempah-benefit {
+      font-size: 0.78rem; font-weight: 300; line-height: 1.6;
+      color: rgba(247,240,228,0.4);
+    }
+
+    /* ── PRODUK ───────────────────────────────────── */
+    .produk {
+      padding: 9rem 4rem;
+      background: var(--cream);
+    }
+
+    .produk .section-label-text { color: var(--gold-dk); }
+    .produk .section-label-line { background: var(--gold-dk); }
+
+    .produk-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 4rem;
+    }
+
+    .produk-header h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.6rem, 4vw, 4rem);
+      font-weight: 300; line-height: 1.1; color: var(--ink);
+    }
+    .produk-header h2 em { font-style: italic; color: var(--gold-dk); }
+
+    .produk-header p {
+      max-width: 300px; font-size: 0.85rem; font-weight: 300;
+      line-height: 1.8; color: rgba(15,10,5,0.45);
+    }
+
+    .produk-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+
+    .produk-card {
+      background: var(--linen);
+      border: 1px solid rgba(15,10,5,0.08);
+      position: relative;
+      transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s;
+      overflow: hidden;
+    }
+    .produk-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 32px 64px rgba(15,10,5,0.12);
+    }
+    .produk-card.featured {
+      background: var(--ink);
+      border-color: var(--gold);
+    }
+    .produk-card.featured .produk-card-body { color: var(--cream); }
+    .produk-card.featured .produk-name { color: var(--cream); }
+    .produk-card.featured .produk-desc { color: rgba(247,240,228,0.5); }
+    .produk-card.featured .produk-price { color: var(--gold-lt); }
+    .produk-card.featured .produk-unit { color: var(--muted); }
+    .produk-card.featured .produk-divider { background: rgba(201,148,58,0.2); }
+
+    .produk-badge {
+      position: absolute; top: 0; right: 0;
+      background: var(--gold); color: var(--ink);
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.35rem 0.9rem;
+    }
+
+    .produk-card-img {
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+      position: relative;
+    }
+    .produk-card-img.bg-a { background: linear-gradient(135deg, #2C1A0B, #5C3215); }
+    .produk-card-img.bg-b { background: linear-gradient(135deg, #1A2C1A, #2D5016); }
+    .produk-card-img.bg-c { background: linear-gradient(135deg, #1A0E06, #3D2510); }
+    .produk-card-img.bg-a-lt { background: linear-gradient(135deg, #F5E6C8, #E8C179); }
+    .produk-card-img.bg-b-lt { background: linear-gradient(135deg, #E8F5E8, #C0DD97); }
+    .produk-card-img.bg-c-lt { background: linear-gradient(135deg, #F5EAE4, #E8BDA8); }
+
+    .produk-card-body { padding: 1.8rem; }
+
+    .produk-name {
+      font-family: var(--ff-display); font-size: 1.4rem;
+      font-weight: 600; color: var(--ink); margin-bottom: 0.5rem;
+    }
+    .produk-desc {
+      font-size: 0.82rem; font-weight: 300; line-height: 1.7;
+      color: rgba(15,10,5,0.5); margin-bottom: 1.5rem;
+    }
+    .produk-divider { height: 1px; background: rgba(15,10,5,0.08); margin-bottom: 1.5rem; }
+    .produk-footer { display: flex; align-items: center; justify-content: space-between; }
+    .produk-price {
+      font-family: var(--ff-display); font-size: 1.6rem;
+      font-weight: 600; color: var(--gold-dk);
+    }
+    .produk-unit { font-family: var(--ff-body); font-size: 0.72rem; color: var(--muted); }
+
+    .btn-order {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.7rem 1.4rem;
+      background: var(--ink); color: var(--gold-lt);
+      border: none; cursor: pointer; border-radius: 2px;
+      text-decoration: none; display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-order:hover { background: var(--gold-dk); color: var(--cream); }
+    .produk-card.featured .btn-order { background: var(--gold); color: var(--ink); }
+    .produk-card.featured .btn-order:hover { background: var(--gold-lt); }
+
+    /* ── CARA SEDUH ───────────────────────────────── */
+    .seduh {
+      padding: 9rem 4rem;
+      background: #0C0800;
+    }
+
+    .seduh h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.6rem, 4vw, 4.2rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--cream); text-align: center; margin-bottom: 5rem;
+    }
+    .seduh h2 em { font-style: italic; color: var(--gold-lt); }
+    .seduh .section-label { justify-content: center; margin-bottom: 1.5rem; }
+
+    .steps {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute; top: 40px; left: 10%; right: 10%;
+      height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .step {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 0 1.5rem;
+    }
+
+    .step-circle {
+      width: 80px; height: 80px; border-radius: 50%;
+      border: 1px solid rgba(201,148,58,0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; margin-bottom: 1.8rem;
+      background: rgba(201,148,58,0.06);
+      position: relative; z-index: 1;
+    }
+
+    .step-num-label {
+      font-family: var(--ff-display); font-size: 0.7rem;
+      letter-spacing: 0.1em; color: var(--gold); margin-bottom: 0.6rem;
+    }
+    .step-title {
+      font-family: var(--ff-display); font-size: 1.05rem;
+      font-weight: 600; color: var(--cream); margin-bottom: 0.5rem;
+    }
+    .step-desc {
+      font-size: 0.78rem; font-weight: 300; line-height: 1.7;
+      color: rgba(247,240,228,0.4);
+    }
+
+    /* ── TESTIMONI ────────────────────────────────── */
+    .testi {
+      padding: 9rem 4rem;
+      background: var(--ink-soft);
+    }
+
+    .testi h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.4rem, 3.5vw, 3.8rem);
+      font-weight: 300; color: var(--cream);
+      margin-bottom: 4rem;
+    }
+    .testi h2 em { font-style: italic; color: var(--gold-lt); }
+
+    .testi-header {
+      display: grid; grid-template-columns: 1fr auto; align-items: end; margin-bottom: 4rem;
+    }
+    .testi-nav { display: flex; gap: 0.75rem; }
+    .testi-nav-btn {
+      width: 44px; height: 44px; border-radius: 2px;
+      border: 1px solid rgba(201,148,58,0.3);
+      background: transparent; color: var(--gold); cursor: pointer;
+      font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+    .testi-nav-btn:hover { background: var(--gold); color: var(--ink); }
+
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+
+    .testi-card {
+      background: linear-gradient(135deg, rgba(201,148,58,0.06), rgba(201,148,58,0.02));
+      border: 1px solid rgba(201,148,58,0.15);
+      padding: 2.5rem;
+      position: relative;
+    }
+
+    .testi-quote-mark {
+      font-family: var(--ff-display); font-size: 5rem;
+      font-weight: 700; color: rgba(201,148,58,0.15);
+      line-height: 1; margin-bottom: -1rem; display: block;
+    }
+
+    .testi-stars {
+      display: flex; gap: 3px; margin-bottom: 1.2rem;
+    }
+    .star { color: var(--gold); font-size: 0.8rem; }
+
+    .testi-text {
+      font-family: var(--ff-display); font-style: italic;
+      font-size: 1.05rem; font-weight: 300; line-height: 1.8;
+      color: rgba(247,240,228,0.75); margin-bottom: 2rem;
+    }
+
+    .testi-author { display: flex; align-items: center; gap: 0.9rem; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(201,148,58,0.15);
+      border: 1px solid rgba(201,148,58,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .testi-name {
+      font-size: 0.85rem; font-weight: 500; color: var(--cream);
+    }
+    .testi-loc {
+      font-size: 0.72rem; color: var(--muted); margin-top: 1px;
+    }
+
+    /* ── CTA ──────────────────────────────────────── */
+    .cta-section {
+      padding: 10rem 4rem;
+      background: linear-gradient(160deg, #1A0E06, #0C0800 60%);
+      text-align: center;
+      position: relative;
+    }
+
+    .cta-glow {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(201,148,58,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-section .section-label { justify-content: center; }
+
+    .cta-section h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--cream); margin-bottom: 1.5rem;
+      position: relative; z-index: 1;
+    }
+    .cta-section h2 em { font-style: italic; color: var(--gold-lt); }
+
+    .cta-section p {
+      font-size: 0.95rem; font-weight: 300; line-height: 1.8;
+      color: rgba(247,240,228,0.45); max-width: 440px;
+      margin: 0 auto 3rem; position: relative; z-index: 1;
+    }
+
+    .cta-buttons {
+      display: flex; gap: 1.25rem; justify-content: center;
+      flex-wrap: wrap; position: relative; z-index: 1;
+    }
+
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: #25D366; color: var(--white);
+      font-family: var(--ff-body); font-size: 0.8rem;
+      font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 1rem 2.2rem; border-radius: 2px; text-decoration: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-wa:hover { background: #1aab4f; transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent; color: var(--gold-lt);
+      font-family: var(--ff-body); font-size: 0.78rem;
+      font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 1rem 2rem; border: 1px solid rgba(201,148,58,0.35);
+      border-radius: 2px; text-decoration: none; cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-lt); }
+
+    .cta-note {
+      margin-top: 2rem; font-size: 0.75rem; color: var(--muted);
+      position: relative; z-index: 1;
+    }
+
+    /* ── FOOTER ───────────────────────────────────── */
+    footer {
+      background: #080503;
+      padding: 4rem;
+      border-top: 1px solid rgba(201,148,58,0.12);
+    }
+
+    .footer-inner {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 4rem; margin-bottom: 4rem;
+    }
+
+    .footer-brand-name {
+      font-family: var(--ff-display); font-size: 1.6rem;
+      font-weight: 600; color: var(--gold-lt); margin-bottom: 0.5rem;
+    }
+    .footer-brand-sub {
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 1.2rem;
+    }
+    .footer-brand-desc {
+      font-size: 0.82rem; font-weight: 300; line-height: 1.8;
+      color: rgba(247,240,228,0.35);
+    }
+
+    .footer-col-title {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-links a {
+      text-decoration: none; font-size: 0.82rem; font-weight: 300;
+      color: rgba(247,240,228,0.4); transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold-lt); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(201,148,58,0.1);
+      padding-top: 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-copyright {
+      font-size: 0.72rem; color: rgba(247,240,228,0.25);
+    }
+    .footer-socials { display: flex; gap: 1.2rem; }
+    .footer-socials a {
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(247,240,228,0.3); text-decoration: none; transition: color 0.2s;
+    }
+    .footer-socials a:hover { color: var(--gold); }
+
+    /* ── REVEAL ANIMATIONS ────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ── RESPONSIVE ───────────────────────────────── */
+    @media (max-width: 1024px) {
+      nav { padding: 1.4rem 2rem; }
+      nav.scrolled { padding: 0.9rem 2rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { min-height: 50vh; }
+      .hero-left { padding: 7rem 2rem 4rem; }
+      .about { grid-template-columns: 1fr; gap: 4rem; padding: 6rem 2rem; }
+      .rempah { padding: 6rem 2rem; }
+      .rempah-header { grid-template-columns: 1fr; gap: 2rem; }
+      .rempah-grid { grid-template-columns: repeat(2, 1fr); }
+      .produk { padding: 6rem 2rem; }
+      .produk-header { flex-direction: column; gap: 1rem; align-items: flex-start; }
+      .produk-grid { grid-template-columns: 1fr; }
+      .seduh { padding: 6rem 2rem; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .steps::before { display: none; }
+      .testi { padding: 6rem 2rem; }
+      .testi-header { grid-template-columns: 1fr; gap: 1.5rem; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .cta-section { padding: 7rem 2rem; }
+      footer { padding: 3rem 2rem; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .footer-bottom { flex-direction: column; gap: 1.2rem; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-h1 { font-size: 3rem; }
+      .hero-stat-band { flex-wrap: wrap; }
+      .hero-stat { min-width: 33.33%; border-right: none; border-bottom: 1px solid rgba(201,148,58,0.12); }
+      .rempah-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+
+  <!-- ── NAV ─────────────────────────────── -->
+  <nav id="nav">
+    <div class="nav-logo">Uwuh <span>Imogiri</span></div>
+    <ul class="nav-links">
+      <li><a href="#rempah">Rempah</a></li>
+      <li><a href="#produk">Produk</a></li>
+      <li><a href="#seduh">Cara Seduh</a></li>
+      <li><a href="#testi">Ulasan</a></li>
+      <li><a href="#pesan" class="nav-cta">Pesan Sekarang</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────── -->
+  <section class="hero" id="beranda">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-text">Imogiri, Bantul · Yogyakarta</span>
+      </div>
+      <h1 class="hero-h1">
+        Kehangatan<br>
+        <em>Rempah Leluhur</em><br>
+        Nusantara
+      </h1>
+      <p class="hero-desc">
+        Wedang Uwuh dari akar bukit Imogiri — minuman herbal tradisional 
+        Keraton Yogyakarta yang telah diwariskan selama berabad-abad. 
+        Satu tegukan, seribu manfaat.
+      </p>
+      <div class="hero-actions">
+        <a href="#produk" class="btn-primary">Temukan Produk &nbsp;→</a>
+        <a href="#seduh" class="btn-ghost">Cara Menyeduh &nbsp;↓</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-circle hero-circle-1"></div>
+      <div class="hero-circle hero-circle-2"></div>
+      <div class="hero-circle hero-circle-3"></div>
+
+      <div class="hero-mug-wrap">
+        <!-- Mug SVG Illustration -->
+        <svg class="hero-mug-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Steam -->
+          <path class="steam" d="M80 40 Q75 25 80 10" stroke="#C9943A" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <path class="steam" d="M100 36 Q95 20 100 5" stroke="#C9943A" stroke-width="1.5" stroke-linecap="round" fill="none" style="animation-delay:0.7s"/>
+          <path class="steam" d="M120 40 Q115 25 120 10" stroke="#C9943A" stroke-width="1.5" stroke-linecap="round" fill="none" style="animation-delay:1.4s"/>
+          <!-- Mug body -->
+          <rect x="40" y="55" width="120" height="130" rx="8" fill="#2C1A0B"/>
+          <rect x="40" y="55" width="120" height="130" rx="8" stroke="#C9943A" stroke-width="1" stroke-opacity="0.4"/>
+          <!-- Liquid -->
+          <rect x="40" y="65" width="120" height="12" rx="0" fill="#8C3420" opacity="0.6"/>
+          <!-- Handle -->
+          <path d="M160 85 Q185 85 185 110 Q185 135 160 135" stroke="#C9943A" stroke-width="8" stroke-linecap="round" fill="none" stroke-opacity="0.5"/>
+          <!-- Liquid surface glow -->
+          <ellipse cx="100" cy="70" rx="55" ry="6" fill="#C9943A" fill-opacity="0.25"/>
+          <!-- Decorative line on mug -->
+          <line x1="55" y1="110" x2="145" y2="110" stroke="#C9943A" stroke-width="0.5" stroke-opacity="0.3"/>
+          <!-- Text on mug -->
+          <text x="100" y="100" font-family="Georgia, serif" font-size="11" fill="#C9943A" fill-opacity="0.6" text-anchor="middle" font-style="italic">uwuh</text>
+          <text x="100" y="128" font-family="Georgia, serif" font-size="7" fill="#C9943A" fill-opacity="0.35" text-anchor="middle" letter-spacing="3">IMOGIRI</text>
+          <!-- Base / saucer -->
+          <ellipse cx="100" cy="185" rx="68" ry="8" fill="#1A0E06" stroke="#C9943A" stroke-width="0.5" stroke-opacity="0.3"/>
+        </svg>
+
+        <div class="hero-mug-label">Wedang Rempah Otentik</div>
+      </div>
+
+      <!-- Stat band -->
+      <div class="hero-stat-band">
+        <div class="hero-stat">
+          <span class="hero-stat-num">15+</span>
+          <span class="hero-stat-label">Rempah Pilihan</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">100%</span>
+          <span class="hero-stat-label">Tanpa Pengawet</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">5K+</span>
+          <span class="hero-stat-label">Pelanggan Puas</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">3×</span>
+          <span class="hero-stat-label">Penghargaan Lokal</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ───────────────────────────── -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Kayu Secang <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Kayu Manis <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Jahe Merah <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Cengkeh <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Pandan Wangi <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Kapulaga <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Sereh <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Daun Salam <span class="marquee-dot"></span></span>
+      <!-- duplicate for infinite -->
+      <span class="marquee-item">Kayu Secang <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Kayu Manis <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Jahe Merah <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Cengkeh <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Pandan Wangi <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Kapulaga <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Sereh <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Daun Salam <span class="marquee-dot"></span></span>
+    </div>
+  </div>
+
+  <!-- ── ABOUT ─────────────────────────────── -->
+  <section class="about">
+    <div class="about-text reveal">
+      <div class="section-label">
+        <div class="section-label-line"></div>
+        <span class="section-label-text">Filosofi Kami</span>
+      </div>
+      <h2>Minuman dari<br><em>Hati Imogiri</em></h2>
+      <p>
+        Wedang Uwuh bukan sekadar minuman. Ia adalah warisan budaya yang tumbuh di lereng 
+        perbukitan Imogiri — tanah yang menyimpan makam para Raja Mataram. Di sinilah 
+        tradisi menyeduh rempah telah hidup selama ratusan tahun.
+      </p>
+      <p>
+        Kami meracik setiap sachet dengan tangan, memilih rempah satu per satu, menjaga 
+        keaslian rasa yang telah diwariskan leluhur kepada kami.
+      </p>
+      <div class="about-signature">— Keluarga Pengrajin Imogiri</div>
+
+      <div class="about-pills">
+        <span class="pill">Tanpa Pengawet</span>
+        <span class="pill">Non-MSG</span>
+        <span class="pill">Racikan Tradisional</span>
+        <span class="pill">Bersertifikat PIRT</span>
+        <span class="pill">Halal</span>
+      </div>
+    </div>
+
+    <div class="about-visual reveal reveal-delay-2">
+      <div class="about-card">
+        <div class="about-card-corner tl"></div>
+        <div class="about-card-corner tr"></div>
+        <div class="about-card-corner bl"></div>
+        <div class="about-card-corner br"></div>
+        <p class="about-quote">
+          "Sejak dulu, nenek moyang kami menyeduh uwuh untuk menjaga kesehatan dan menghangatkan jiwa di musim penghujan."
+        </p>
+        <div class="about-quote-src">Dikutip dari tradisi lisan masyarakat Imogiri · Bantul, Yogyakarta</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── REMPAH ─────────────────────────────── -->
+  <section class="rempah" id="rempah">
+    <div class="rempah-header">
+      <div class="reveal">
+        <div class="section-label">
+          <div class="section-label-line"></div>
+          <span class="section-label-text">Komposisi Unggulan</span>
+        </div>
+        <h2>Rempah yang<br><em>Menyembuhkan</em></h2>
+      </div>
+      <p class="reveal reveal-delay-2">
+        Setiap bahan dipilih langsung dari petani lokal Yogyakarta 
+        yang menjaga kualitas dengan standar tradisional turun-temurun.
+      </p>
+    </div>
+
+    <div class="rempah-grid reveal">
+      <div class="rempah-item">
+        <div class="rempah-num">01</div>
+        <div class="rempah-icon-wrap">🌿</div>
+        <div class="rempah-name">Kayu Secang</div>
+        <div class="rempah-benefit">Pewarna merah alami kaya flavonoid. Memperlancar peredaran darah dan melawan radikal bebas.</div>
+      </div>
+      <div class="rempah-item">
+        <div class="rempah-num">02</div>
+        <div class="rempah-icon-wrap">🍂</div>
+        <div class="rempah-name">Jahe Merah</div>
+        <div class="rempah-benefit">Antiinflamasi kuat. Menghangatkan tubuh dari dalam dan meningkatkan daya tahan.</div>
+      </div>
+      <div class="rempah-item">
+        <div class="rempah-num">03</div>
+        <div class="rempah-icon-wrap">🌰</div>
+        <div class="rempah-name">Kayu Manis</div>
+        <div class="rempah-benefit">Menstabilkan gula darah, aroma khas yang tak terlupakan, kaya antioksidan.</div>
+      </div>
+      <div class="rempah-item">
+        <div class="rempah-num">04</div>
+        <div class="rempah-icon-wrap">🔴</div>
+        <div class="rempah-name">Cengkeh</div>
+        <div class="rempah-benefit">Antiseptik alami, meredakan batuk dan nyeri, sumber eugenol yang kuat.</div>
+      </div>
+      <div class="rempah-item">
+        <div class="rempah-num">05</div>
+        <div class="rempah-icon-wrap">🌺</div>
+        <div class="rempah-name">Pandan Wangi</div>
+        <div class="rempah-benefit">Menenangkan sistem saraf, aroma terapi alami, menjaga tekanan darah tetap stabil.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRODUK ─────────────────────────────── -->
+  <section class="produk" id="produk">
+    <div class="produk-header">
+      <div class="reveal">
+        <div class="section-label">
+          <div class="section-label-line"></div>
+          <span class="section-label-text">Pilihan Produk</span>
+        </div>
+        <h2>Racikan untuk<br><em>Setiap Momen</em></h2>
+      </div>
+      <p class="reveal reveal-delay-2">
+        Dari sajian harian hingga<br>hadiah istimewa, kami siapkan<br>semuanya untuk Anda.
+      </p>
+    </div>
+
+    <div class="produk-grid">
+      <div class="produk-card reveal reveal-delay-1">
+        <div class="produk-card-img bg-a-lt">☕</div>
+        <div class="produk-card-body">
+          <div class="produk-name">Uwuh Original</div>
+          <div class="produk-desc">Racikan klasik 10 rempah pilihan Imogiri. Hangatkan jiwa, segarkan badan — cocok untuk sajian pagi hari Anda.</div>
+          <div class="produk-divider"></div>
+          <div class="produk-footer">
+            <div>
+              <div class="produk-price">Rp 15.000</div>
+              <div class="produk-unit">per sachet · isi 10 gr</div>
+            </div>
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20memesan%20Uwuh%20Original" class="btn-order" target="_blank" rel="noopener noreferrer">Pesan →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="produk-card featured reveal reveal-delay-2">
+        <div class="produk-badge">★ Terlaris</div>
+        <div class="produk-card-img bg-a">☕</div>
+        <div class="produk-card-body">
+          <div class="produk-name">Uwuh Premium</div>
+          <div class="produk-desc">Rempah grade-A dengan tambahan madu hutan asli Gunungkidul. Kemewahan rasa di setiap tegukan Anda.</div>
+          <div class="produk-divider"></div>
+          <div class="produk-footer">
+            <div>
+              <div class="produk-price">Rp 25.000</div>
+              <div class="produk-unit">per sachet · isi 15 gr</div>
+            </div>
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20memesan%20Uwuh%20Premium" class="btn-order" target="_blank" rel="noopener noreferrer">Pesan →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="produk-card reveal reveal-delay-3">
+        <div class="produk-card-img bg-c-lt">🎁</div>
+        <div class="produk-card-body">
+          <div class="produk-name">Gift Hampers</div>
+          <div class="produk-desc">Kemasan eksklusif isi 20 sachet campuran Original & Premium. Oleh-oleh dan hadiah yang tak terlupakan.</div>
+          <div class="produk-divider"></div>
+          <div class="produk-footer">
+            <div>
+              <div class="produk-price">Rp 150.000</div>
+              <div class="produk-unit">per box · gratis pita</div>
+            </div>
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20memesan%20Gift%20Hampers%20Uwuh" class="btn-order" target="_blank" rel="noopener noreferrer">Pesan →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CARA SEDUH ─────────────────────────── -->
+  <section class="seduh" id="seduh">
+    <div class="section-label reveal" style="justify-content:center;">
+      <div class="section-label-line"></div>
+      <span class="section-label-text">Ritual Penyeduhan</span>
+      <div class="section-label-line"></div>
+    </div>
+    <h2 class="reveal">Cara Menyeduh yang <em>Sempurna</em></h2>
+
+    <div class="steps">
+      <div class="step reveal reveal-delay-1">
+        <div class="step-circle">💧</div>
+        <div class="step-num-label">Langkah 01</div>
+        <div class="step-title">Siapkan Air</div>
+        <div class="step-desc">Didihkan 300 ml air mineral bersih dalam panci kecil atau teko.</div>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-circle">📦</div>
+        <div class="step-num-label">Langkah 02</div>
+        <div class="step-title">Tuang Rempah</div>
+        <div class="step-desc">Masukkan seluruh isi sachet ke dalam air mendidih langsung.</div>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-circle">⏳</div>
+        <div class="step-num-label">Langkah 03</div>
+        <div class="step-title">Diamkan 5 Menit</div>
+        <div class="step-desc">Biarkan sari rempah larut sempurna. Warna merah cantik akan muncul.</div>
+      </div>
+      <div class="step reveal reveal-delay-4">
+        <div class="step-circle">🍯</div>
+        <div class="step-num-label">Langkah 04</div>
+        <div class="step-title">Tambah Pemanis</div>
+        <div class="step-desc">Sesuaikan dengan selera. Madu hutan adalah pilihan terbaik kami.</div>
+      </div>
+      <div class="step reveal reveal-delay-5">
+        <div class="step-circle">☕</div>
+        <div class="step-num-label">Langkah 05</div>
+        <div class="step-title">Nikmati Hangat</div>
+        <div class="step-desc">Saring dan tuang ke cangkir. Paling nikmat dihirup di pagi yang tenang.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONI ──────────────────────────── -->
+  <section class="testi" id="testi">
+    <div class="testi-header">
+      <div class="reveal">
+        <div class="section-label">
+          <div class="section-label-line"></div>
+          <span class="section-label-text">Ulasan Pelanggan</span>
+        </div>
+        <h2>Mereka yang <em>Sudah Merasakan</em></h2>
+      </div>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal reveal-delay-1">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testi-text">Aroma rempahnya kuat tapi tidak menyengat. Setiap pagi kini jadi ritual yang saya nantikan. Badan terasa lebih segar dan fit sepanjang hari.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩</div>
+          <div>
+            <div class="testi-name">Dewi Rahayu</div>
+            <div class="testi-loc">Sleman, Yogyakarta · Pelanggan Setia</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-2">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testi-text">Pesan Hampers untuk oleh-oleh ke Jakarta. Seluruh keluarga sangat suka! Kemasannya elegan dan rasanya benar-benar autentik khas Jogja.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👨</div>
+          <div>
+            <div class="testi-name">Hendra Santoso</div>
+            <div class="testi-loc">Jakarta Selatan · Pembeli Hampers</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-3">
+        <span class="testi-quote-mark">"</span>
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testi-text">Sudah 6 bulan rutin minum wedang uwuh premium ini. Daya tahan tubuh meningkat drastis. Ordernya mudah, pengirimannya cepat, kemasannya rapi.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">👩</div>
+          <div>
+            <div class="testi-name">Sari Utami</div>
+            <div class="testi-loc">Surabaya, Jawa Timur · Langganan Premium</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ───────────────────────────────── -->
+  <section class="cta-section" id="pesan">
+    <div class="cta-glow"></div>
+    <div class="section-label reveal" style="justify-content:center;">
+      <div class="section-label-line"></div>
+      <span class="section-label-text">Mulai Hari Ini</span>
+      <div class="section-label-line"></div>
+    </div>
+    <h2 class="reveal">Rasakan Kehangatan<br><em>Imogiri</em></h2>
+    <p class="reveal reveal-delay-1">
+      Pesan sekarang dan nikmati minuman rempah warisan leluhur 
+      yang dikirim langsung ke pintu Anda. Gratis ongkir untuk pembelian pertama.
+    </p>
+    <div class="cta-buttons reveal reveal-delay-2">
+      <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20memesan%20Wedang%20Uwuh%20Imogiri"
+        class="btn-wa" target="_blank" rel="noopener noreferrer">
+        💬 &nbsp;Pesan via WhatsApp
+      </a>
+      <a href="#produk" class="btn-outline">Lihat Semua Produk</a>
+    </div>
+    <p class="cta-note reveal reveal-delay-3">
+      Pengiriman ke seluruh Indonesia · Pembayaran via Transfer, COD, & QRIS
+    </p>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-name">Uwuh Imogiri</div>
+        <div class="footer-brand-sub">Wedang Rempah Khas Yogyakarta</div>
+        <p class="footer-brand-desc">
+          Meracik kehangatan rempah Nusantara sejak turun-temurun. 
+          Diproduksi secara tradisional di Imogiri, Bantul, 
+          Daerah Istimewa Yogyakarta.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Navigasi</div>
+        <ul class="footer-links">
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#rempah">Rempah</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#seduh">Cara Seduh</a></li>
+          <li><a href="#testi">Ulasan</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Produk</div>
+        <ul class="footer-links">
+          <li><a href="#produk">Uwuh Original</a></li>
+          <li><a href="#produk">Uwuh Premium</a></li>
+          <li><a href="#produk">Gift Hampers</a></li>
+          <li><a href="#pesan">Pemesanan Wholesale</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Kontak</div>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">WhatsApp Kami</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Tokopedia</a></li>
+          <li><a href="#">Shopee</a></li>
+          <li><a href="mailto:uwuhimogiri@gmail.com">uwuhimogiri@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="footer-copyright">
+        © 2025 Uwuh Imogiri. Seluruh hak dilindungi. Dibuat dengan ❤ dari Yogyakarta.
+      </span>
+      <div class="footer-socials">
+        <a href="#">Instagram</a>
+        <a href="#">WhatsApp</a>
+        <a href="#">Tokopedia</a>
+        <a href="#">Shopee</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── SCRIPTS ────────────────────────────── -->
+  <script>
+    /* Custom cursor */
+    const cursor = document.getElementById('cursor');
+    const interactives = document.querySelectorAll('a, button, .rempah-item, .produk-card');
+
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+    });
+
+    interactives.forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
+    });
+
+    /* Sticky nav */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* Reveal on scroll */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
